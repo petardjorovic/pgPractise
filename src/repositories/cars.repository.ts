@@ -1,11 +1,34 @@
 import { pool } from "../db/db";
 
-export const getAllCarsRepository = async () => {
-  const queryText = `
-        SELECT * FROM cars;
+export const getAllCarsRepository = async (
+  page: number,
+  limit: number,
+  search?: string,
+) => {
+  let queryText: string;
+  const offset = (page - 1) * limit;
+  const searchTerm = search ? `%${search.trim()}%` : null;
+  if (!searchTerm) {
+    queryText = `
+    SELECT * FROM cars
+    ORDER BY id
+    LIMIT $2
+    OFFSET $1;
     `;
-  const cars = await pool.query(queryText);
-  return cars.rows;
+
+    const cars = await pool.query(queryText, [offset, limit]);
+    return cars.rows;
+  } else {
+    queryText = `
+    SELECT * FROM cars
+    WHERE make ILIKE $3 OR model ILIKE $3
+    ORDER BY id
+    LIMIT $2
+    OFFSET $1;
+    `;
+    const cars = await pool.query(queryText, [offset, limit, search]);
+    return cars.rows;
+  }
 };
 
 export const getCarByIdRepository = async (carId: number) => {
@@ -38,10 +61,10 @@ export const createCarRepository = async (
 
 export const updateCarRepository = async (
   carId: number,
-  make?: string,
-  model?: string,
-  year?: number,
-  price?: number,
+  make: string,
+  model: string,
+  year: number,
+  price: number,
 ) => {
   const queryText = `
     UPDATE cars

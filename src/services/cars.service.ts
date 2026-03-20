@@ -6,8 +6,12 @@ import {
   updateCarRepository,
 } from "../repositories/cars.repository";
 
-export const getAllCarsService = async () => {
-  const cars = await getAllCarsRepository();
+export const getAllCarsService = async (
+  page: number = 1,
+  limit: number = 3,
+  search?: string,
+) => {
+  const cars = await getAllCarsRepository(page, limit, search);
 
   return cars;
 };
@@ -31,10 +35,10 @@ export const createCarService = async (
 
 export const updateCarService = async (
   carId: number,
-  make?: string,
-  model?: string,
-  year?: number,
-  price?: number,
+  make: string,
+  model: string,
+  year: number,
+  price: number,
 ) => {
   const updatedCar = await updateCarRepository(carId, make, model, year, price);
 

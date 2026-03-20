@@ -8,7 +8,12 @@ import {
 } from "../services/cars.service";
 
 export const getCars = async (req: Request, res: Response) => {
-  const cars = await getAllCarsService();
+  const { search, page = 1, limit = 3 } = req.query;
+  const cars = await getAllCarsService(
+    Number(page),
+    Number(limit),
+    search ? String(search) : undefined,
+  );
 
   return res.status(200).json({ status: "ok", cars });
 };

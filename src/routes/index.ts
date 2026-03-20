@@ -1,20 +1,11 @@
 import express from "express";
-import {
-  createCar,
-  deleteCar,
-  getCar,
-  getCars,
-  updateCar,
-} from "../controllers/cars.controller";
+import carsRouter from "./cars.routes";
+import personsRouter from "./persons.route";
 
 const router = express.Router();
 
 // prefix /api
-
-router.get("/cars", getCars);
-router.get("/cars/:id", getCar);
-router.post("/cars", createCar);
-router.patch("/cars/:id", updateCar);
-router.delete("/cars/:id", deleteCar);
+router.use("/cars", carsRouter);
+router.use("/persons", personsRouter);
 
 export default router;
